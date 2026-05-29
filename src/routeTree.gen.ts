@@ -9,8 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TacVuRouteImport } from './routes/tac-vu'
+import { Route as KiemTraRouteImport } from './routes/kiem-tra'
+import { Route as HoSoRouteImport } from './routes/ho-so'
+import { Route as CaiDatRouteImport } from './routes/cai-dat'
+import { Route as BaoCaoRouteImport } from './routes/bao-cao'
+import { Route as AnhChupRouteImport } from './routes/anh-chup'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TacVuRoute = TacVuRouteImport.update({
+  id: '/tac-vu',
+  path: '/tac-vu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KiemTraRoute = KiemTraRouteImport.update({
+  id: '/kiem-tra',
+  path: '/kiem-tra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HoSoRoute = HoSoRouteImport.update({
+  id: '/ho-so',
+  path: '/ho-so',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaiDatRoute = CaiDatRouteImport.update({
+  id: '/cai-dat',
+  path: '/cai-dat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BaoCaoRoute = BaoCaoRouteImport.update({
+  id: '/bao-cao',
+  path: '/bao-cao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnhChupRoute = AnhChupRouteImport.update({
+  id: '/anh-chup',
+  path: '/anh-chup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +55,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anh-chup': typeof AnhChupRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/cai-dat': typeof CaiDatRoute
+  '/ho-so': typeof HoSoRoute
+  '/kiem-tra': typeof KiemTraRoute
+  '/tac-vu': typeof TacVuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anh-chup': typeof AnhChupRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/cai-dat': typeof CaiDatRoute
+  '/ho-so': typeof HoSoRoute
+  '/kiem-tra': typeof KiemTraRoute
+  '/tac-vu': typeof TacVuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anh-chup': typeof AnhChupRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/cai-dat': typeof CaiDatRoute
+  '/ho-so': typeof HoSoRoute
+  '/kiem-tra': typeof KiemTraRoute
+  '/tac-vu': typeof TacVuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anh-chup'
+    | '/bao-cao'
+    | '/cai-dat'
+    | '/ho-so'
+    | '/kiem-tra'
+    | '/tac-vu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anh-chup'
+    | '/bao-cao'
+    | '/cai-dat'
+    | '/ho-so'
+    | '/kiem-tra'
+    | '/tac-vu'
+  id:
+    | '__root__'
+    | '/'
+    | '/anh-chup'
+    | '/bao-cao'
+    | '/cai-dat'
+    | '/ho-so'
+    | '/kiem-tra'
+    | '/tac-vu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnhChupRoute: typeof AnhChupRoute
+  BaoCaoRoute: typeof BaoCaoRoute
+  CaiDatRoute: typeof CaiDatRoute
+  HoSoRoute: typeof HoSoRoute
+  KiemTraRoute: typeof KiemTraRoute
+  TacVuRoute: typeof TacVuRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tac-vu': {
+      id: '/tac-vu'
+      path: '/tac-vu'
+      fullPath: '/tac-vu'
+      preLoaderRoute: typeof TacVuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kiem-tra': {
+      id: '/kiem-tra'
+      path: '/kiem-tra'
+      fullPath: '/kiem-tra'
+      preLoaderRoute: typeof KiemTraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ho-so': {
+      id: '/ho-so'
+      path: '/ho-so'
+      fullPath: '/ho-so'
+      preLoaderRoute: typeof HoSoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cai-dat': {
+      id: '/cai-dat'
+      path: '/cai-dat'
+      fullPath: '/cai-dat'
+      preLoaderRoute: typeof CaiDatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bao-cao': {
+      id: '/bao-cao'
+      path: '/bao-cao'
+      fullPath: '/bao-cao'
+      preLoaderRoute: typeof BaoCaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anh-chup': {
+      id: '/anh-chup'
+      path: '/anh-chup'
+      fullPath: '/anh-chup'
+      preLoaderRoute: typeof AnhChupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +177,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnhChupRoute: AnhChupRoute,
+  BaoCaoRoute: BaoCaoRoute,
+  CaiDatRoute: CaiDatRoute,
+  HoSoRoute: HoSoRoute,
+  KiemTraRoute: KiemTraRoute,
+  TacVuRoute: TacVuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
