@@ -11,9 +11,14 @@ let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
+    const p = import("@tanstack/react-start/server-entry").then(
       (m) => (m.default ?? m) as ServerEntry,
     );
+    serverEntryPromise = p;
+    p.catch(() => {
+      // Reset so the next request retries instead of re-using a rejected promise forever.
+      if (serverEntryPromise === p) serverEntryPromise = undefined;
+    });
   }
   return serverEntryPromise;
 }
@@ -25,7 +30,14 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("application/json")) return response;
 
-  const body = await response.clone().text();
+  let body: string;
+  try {
+    body = await response.clone().text();
+  } catch (readError) {
+    console.error("Failed to read 5xx response body:", readError);
+    return response;
+  }
+
   if (!body.includes('"unhandled":true') || !body.includes('"message":"HTTPError"')) {
     return response;
   }

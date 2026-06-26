@@ -27,7 +27,7 @@ function OverviewPage() {
   const warn = count("WARNING");
   const cp = count("CHECKPOINT");
   const err = count("ERROR");
-  const stable = Math.round((ok / total) * 100);
+  const stable = total > 0 ? Math.round((ok / total) * 100) : 0;
 
   const needHandling = mockProfiles.filter((p) => ["NEED_LOGIN", "WARNING", "CHECKPOINT", "ERROR"].includes(p.status)).slice(0, 6);
 
@@ -73,7 +73,7 @@ function OverviewPage() {
           <p className="text-xs text-muted-foreground">Tỷ lệ các trạng thái hiện tại của hồ sơ.</p>
           <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-muted">
             {distribution.map((d) => (
-              <div key={d.key} className={d.color} style={{ width: `${(d.value / total) * 100}%` }} title={`${d.label}: ${d.value}`} />
+              <div key={d.key} className={d.color} style={{ width: `${total > 0 ? (d.value / total) * 100 : 0}%` }} title={`${d.label}: ${d.value}`} />
             ))}
           </div>
           <ul className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3">

@@ -34,7 +34,7 @@ function ReportsPage() {
 
   const totalChecks = mockHealthChecks.length;
   const okCount = mockHealthChecks.filter((h) => h.status === "OK").length;
-  const successRate = Math.round((okCount / totalChecks) * 100);
+  const successRate = totalChecks > 0 ? Math.round((okCount / totalChecks) * 100) : 0;
 
   const needHandling = mockProfiles.filter((p) => ["NEED_LOGIN","WARNING","CHECKPOINT","ERROR"].includes(p.status));
   const checkpointCount = mockProfiles.filter((p) => p.status === "CHECKPOINT").length;

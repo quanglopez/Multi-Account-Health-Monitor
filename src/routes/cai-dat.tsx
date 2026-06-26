@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Cable, Cpu, HardDrive, Shield, Info, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,16 +16,25 @@ export const Route = createFileRoute("/cai-dat")({
 function SettingsPage() {
   const [connected, setConnected] = useState(false);
   const [testing, setTesting] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const testConnection = () => {
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const testConnection = useCallback(() => {
     setTesting(true);
-    setTimeout(() => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
       setTesting(false);
       const ok = Math.random() > 0.3;
       setConnected(ok);
       ok ? toast.success("Kết nối AdsPower thành công") : toast.error("Không thể kết nối AdsPower");
     }, 900);
-  };
+  }, []);
 
   return (
     <div className="space-y-6">

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,8 +37,15 @@ const taskStatusCls: Record<TaskStatus, string> = {
 function TasksPage() {
   const [open, setOpen] = useState(false);
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const createTask = () => {
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  const createTask = useCallback(() => {
     const t: Task = {
       id: `t${Date.now()}`,
       name: "Tác vụ mới",
@@ -50,20 +57,22 @@ function TasksPage() {
       failed: 0,
       startedAt: new Date().toISOString(),
     };
-    setTasks([t, ...tasks]);
+    setTasks((prev) => [t, ...prev]);
     setOpen(false);
     toast.success("Đã tạo và bắt đầu tác vụ");
     let p = 0;
-    const iv = setInterval(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
       p += 10;
       setTasks((cur) => cur.map((x) => x.id === t.id ? { ...x, progress: p, success: Math.floor(p / 20), failed: p > 80 ? 1 : 0 } : x));
       if (p >= 100) {
-        clearInterval(iv);
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = null;
         setTasks((cur) => cur.map((x) => x.id === t.id ? { ...x, status: "DONE", endedAt: new Date().toISOString() } : x));
         toast.success("Kiểm tra hoàn tất");
       }
     }, 700);
-  };
+  }, []);
 
   return (
     <div className="space-y-6">
